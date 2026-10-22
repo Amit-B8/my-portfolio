@@ -1009,7 +1009,7 @@ export default function Portfolio() {
             <div className="flex flex-col items-center gap-4 md:flex-row md:gap-2">
               <Code className="h-6 w-6" />
               <p className="text-center text-xs sm:text-sm leading-loose text-muted-foreground">
-                Built with Next.js, Tailwind CSS, and Framer Motion. © 2025
+                Built with Next.js, Tailwind CSS, and Framer Motion. © {new Date().getFullYear()}{" "}
                 Amit Boodhoo.
               </p>
             </div>
