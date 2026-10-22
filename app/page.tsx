@@ -6,13 +6,29 @@ import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
-import { Github, Linkedin, Mail, ExternalLink, Code, Palette, ImageIcon, ArrowRight } from "lucide-react"
+import { Github, Linkedin, Mail, ExternalLink, Code, Palette, ImageIcon, ArrowRight, Copy, Check } from "lucide-react"
 import Link from "next/link"
 import { Dialog, DialogContent, DialogTrigger, DialogTitle } from "@/components/ui/dialog"
 import { ProjectDetailsPage } from "@/components/ProjectDetailsPage"
 
 export default function Portfolio() {
   const [theme, setTheme] = useState("blue")
+  const [copyStatus, setCopyStatus] = useState<"idle" | "copied" | "error">("idle")
+
+  useEffect(() => {
+    if (copyStatus === "idle") return
+    const timeout = window.setTimeout(() => setCopyStatus("idle"), 2500)
+    return () => window.clearTimeout(timeout)
+  }, [copyStatus])
+
+  const copyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText("aboodhoo@uiowa.edu")
+      setCopyStatus("copied")
+    } catch {
+      setCopyStatus("error")
+    }
+  }
   const [selectedProject, setSelectedProject] = useState<typeof projects[0] | null>(null)
   
   // Track which experience card has its image gallery open
@@ -935,6 +951,25 @@ export default function Portfolio() {
                     <Mail className="mr-2 h-4 w-4" />
                     Send Email
                   </Link>
+                </Button>
+              </motion.div>
+
+              <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
+                <Button
+                  variant="outline"
+                  size="lg"
+                  className="w-full sm:w-auto bg-transparent"
+                  onClick={copyEmail}
+                  disabled={copyStatus === "copied"}
+                >
+                  {copyStatus === "copied" ? (
+                    <Check className="mr-2 h-4 w-4" aria-hidden="true" />
+                  ) : (
+                    <Copy className="mr-2 h-4 w-4" aria-hidden="true" />
+                  )}
+                  <span role="status" aria-live="polite">
+                    {copyStatus === "copied" ? "Copied!" : copyStatus === "error" ? "Copy failed — try again" : "Copy email"}
+                  </span>
                 </Button>
               </motion.div>
 
