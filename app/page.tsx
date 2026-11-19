@@ -512,7 +512,7 @@ export default function Portfolio() {
             >
               {[
                 { href: "https://github.com/Amit-B8", icon: Github, label: "GitHub profile" },
-                { href: "https://www.linkedin.com/in/amit-boodhoo/", icon: Linkedin, label: "LinkedIn profile" },
+                { href: "https://www.linkedin.com/in/amitboodhoo", icon: Linkedin, label: "LinkedIn profile" },
               ].map((social, idx) => (
                 <motion.div
                   key={idx}
