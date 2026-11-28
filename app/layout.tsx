@@ -13,8 +13,27 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Amit Boodhoo | Portfolio",
-  description: "Full Stack Developer showcasing web applications, React, Python, and more.",
+  metadataBase: new URL("https://amit-portfolio-sandy.vercel.app"),
+  title: "Amit Boodhoo | Software Engineer & Full Stack Developer",
+  description:
+    "Amit Boodhoo's portfolio featuring full-stack development, embedded systems, IoT projects, and Computer Science and Engineering at the University of Iowa.",
+  authors: [{ name: "Amit Boodhoo", url: "https://amit-portfolio-sandy.vercel.app/" }],
+  creator: "Amit Boodhoo",
+  publisher: "Amit Boodhoo",
+  alternates: {
+    canonical: "/",
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
   openGraph: {
     title: "Amit Boodhoo | Portfolio",
     description: "Interactive portfolio showcasing my software projects and experience.",
