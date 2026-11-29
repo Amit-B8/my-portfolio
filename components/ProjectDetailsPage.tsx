@@ -169,6 +169,7 @@ export function ProjectDetailsPage({
                         whileHover={{ scale: 1.1 }}
                         whileTap={{ scale: 0.9 }}
                         onClick={goToPrevImage}
+                        aria-label="Previous image"
                         className="absolute left-3 top-1/2 -translate-y-1/2 z-10 bg-white/80 hover:bg-white backdrop-blur-sm rounded-full p-2 shadow-lg transition-all opacity-0 group-hover:opacity-100"
                       >
                         <ChevronLeft className="h-6 w-6 text-slate-900" />
@@ -178,6 +179,7 @@ export function ProjectDetailsPage({
                         whileHover={{ scale: 1.1 }}
                         whileTap={{ scale: 0.9 }}
                         onClick={goToNextImage}
+                        aria-label="Next image"
                         className="absolute right-3 top-1/2 -translate-y-1/2 z-10 bg-white/80 hover:bg-white backdrop-blur-sm rounded-full p-2 shadow-lg transition-all opacity-0 group-hover:opacity-100"
                       >
                         <ChevronRight className="h-6 w-6 text-slate-900" />
@@ -330,7 +332,7 @@ export function ProjectDetailsPage({
               className="flex-1"
             >
               <Button asChild className="w-full h-12 text-base">
-                <Link href={project.githubUrl} target="_blank">
+                <Link href={project.githubUrl} target="_blank" rel="noopener noreferrer">
                   <Github className="mr-2 h-5 w-5" />
                   View Code on GitHub
                 </Link>
@@ -348,7 +350,7 @@ export function ProjectDetailsPage({
                   variant="outline"
                   className="w-full h-12 text-base"
                 >
-                  <Link href={project.liveUrl} target="_blank">
+                  <Link href={project.liveUrl} target="_blank" rel="noopener noreferrer">
                     <ExternalLink className="mr-2 h-5 w-5" />
                     View Live Demo
                   </Link>
