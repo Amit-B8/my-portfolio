@@ -8,6 +8,7 @@ import { Badge } from "@/components/ui/badge"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { Github, Linkedin, Mail, ExternalLink, Code, Palette, ImageIcon, ArrowRight, Copy, Check } from "lucide-react"
 import Link from "next/link"
+import Image from "next/image"
 import { Dialog, DialogContent, DialogTrigger, DialogTitle } from "@/components/ui/dialog"
 import { ProjectDetailsPage } from "@/components/ProjectDetailsPage"
 
@@ -175,7 +176,7 @@ export default function Portfolio() {
       ],
       githubUrl: "https://github.com/Amit-B8/Gestura-Gauntlet-IoT-Project",
       liveUrl: "#",
-      image: "/GesturaGauntlet.jpg?height=200&width=300",
+      image: "/GesturaGauntlet.jpg",
       images: [
         "/SystemOverview.jpg?height=200&width=300", 
         "/Simulator.jpg?height=200&width=300",
@@ -195,7 +196,7 @@ export default function Portfolio() {
       technologies: ["C", "ATmega328P (AVR)", "SPI", "I2C/TWI", "ADC", "Hardware Timers", "Finite State Machines"],
       githubUrl: "https://github.com/Amit-B8/Pong-Arcade-Console", 
       liveUrl: "#", 
-      image: "/Pong.jpg?height=200&width=300",
+      image: "/Pong.jpg",
       challengesFaced:
         "A major challenge was achieving real-time responsiveness without using blocking delay() functions. This was solved by designing a non-blocking Finite State Machine (FSM) triggered by a 1ms hardware timer interrupt, allowing the system to handle ADC polling, matrix rendering, and LCD updates simultaneously.\n\nHardware idiosyncrasies also required software workarounds. One joystick experienced severe mechanical drift; I mitigated this by implementing an initial calibration routine that established a dynamic center-point, paired with a custom deadzone. Additionally, controlling two LCDs on limited pins required implementing bare-metal TWI/I2C communication to drive PCF8574 backpacks, saving crucial GPIO pins for the SPI display and analog inputs.",
     },
@@ -208,7 +209,7 @@ export default function Portfolio() {
       technologies: ["Python (CadQuery)", "React.js", "Next.js", "Three.js", "C++ (Arduino)", "Hardware Integration", "Rapid Prototyping"],
       githubUrl: "https://github.com/Amit-B8/Make-a-Thon", 
       liveUrl: "https://v0-auto-turn-cylinder-landing-page.vercel.app/?_vercel_share=Ta9C7uh9CEP9RAEk3R3RDBPYXhPAGPf7",   
-      image: "MakeAThon.jpg?height=200&width=300", 
+      image: "/MakeAThon.jpg", 
       images: [
         "/AutoCylinder.jpg?height=200&width=300", 
       ],
@@ -238,7 +239,7 @@ export default function Portfolio() {
       technologies: ["React", "Next.js", "TypeScript", "Web Speech API", "Tailwind CSS", "Lucide React"],
       githubUrl: "https://github.com/Amit-B8/FlashQuest",
       liveUrl: "https://flashquest-study.vercel.app/",
-      image: "/FlashQuestLogo.png?height=200&width=300",
+      image: "/FlashQuestLogo.png",
       challengesFaced:
         "The main challenge was synchronizing the Web Speech API with the flashcard state management without creating race conditions. I had to implement a queue system for speech recognition events and debounce the API calls to prevent duplicate submissions. Another significant hurdle was maintaining the pet's animation smoothness while managing frequent state updates. I solved this by separating the animation state from the data state, allowing the UI to update independently.\n\nPersistent state management across browser sessions required implementing localStorage efficiently without blocking the main thread. I used a custom hook with async operations to ensure the app remained responsive even with large datasets.",
     },
@@ -250,7 +251,7 @@ export default function Portfolio() {
       technologies: ["React", "CSS", "API Integration"],
       githubUrl: "https://github.com/Amit-B8/GAITMemeMachine",
       liveUrl: "#",
-      image: "/MemeMachine.png?height=200&width=300",
+      image: "/MemeMachine.png",
       // images: [
       //   "/MemeMachine.png?height=200&width=300",
       //   // Add more images here: "/path/to/image2.png", "/path/to/image3.png"
@@ -267,7 +268,7 @@ export default function Portfolio() {
       technologies: ["C++", "Game Loop"],
       githubUrl: "https://github.com/Amit-B8/AsteroidsGame",
       liveUrl: "#",
-      image: "/Asteroids.png?height=200&width=300",
+      image: "/Asteroids.png",
       challengesFaced:
         "Implementing accurate collision detection between irregular polygon shapes was the biggest challenge. I had to use Separating Axis Theorem (SAT) to efficiently detect collisions between asteroids and bullets. Performance optimization was also critical since the game can have dozens of asteroids on screen simultaneously.",
     },
@@ -279,7 +280,7 @@ export default function Portfolio() {
       technologies: ["Java", "JavaFX", "H2 Database", "SceneBuilder"],
       githubUrl: "https://github.com/Amit-B8/InkRush",
       liveUrl: "#",
-      image: "/InkRush.png?height=200&width=300",
+      image: "/InkRush.png",
       // images: [
       //   "/InkRush.png?height=200&width=300",
       //   // Add more images here: "/path/to/image2.png", "/path/to/image3.png"
@@ -295,7 +296,7 @@ export default function Portfolio() {
       technologies: ["Python", "Tkinter"],
       githubUrl: "https://github.com/Amit-B8/BO3",
       liveUrl: "#",
-      image: "/BO3Logo.png?height=200&width=300",
+      image: "/BO3Logo.png",
       challengesFaced:
         "Creating smooth animations in Tkinter was challenging due to its limitations. I implemented a frame-based animation system with custom rendering to achieve fluid motion effects. Managing the event loop to handle both user input and animations without blocking the UI required careful threading and callback management.",
     },
@@ -366,7 +367,7 @@ export default function Portfolio() {
       </div>
 
       {/* Navigation */}
-      <motion.nav
+      <motion.header
         initial={{ y: -20, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.5 }}
@@ -385,7 +386,7 @@ export default function Portfolio() {
             </motion.div>
 
             <div className="flex items-center space-x-2 sm:space-x-6">
-              <nav className="hidden md:flex items-center space-x-6">
+              <nav aria-label="Primary" className="hidden md:flex items-center space-x-6">
                 {["About", "Skills", "Projects", "Experience", "Contact"].map(
                   (item) => (
                     <motion.div
@@ -430,15 +431,16 @@ export default function Portfolio() {
             </div>
           </div>
         </div>
-        <div className="flex justify-center gap-4 overflow-x-auto border-t px-4 py-3 md:hidden" aria-label="Sections">
+        <nav className="flex justify-center gap-4 overflow-x-auto border-t px-4 py-3 md:hidden" aria-label="Sections">
           {["About", "Skills", "Projects", "Experience", "Contact"].map((item) => (
             <a key={item} href={`#${item.toLowerCase()}`} className="shrink-0 text-xs font-medium text-muted-foreground transition-colors hover:text-foreground">
               {item}
             </a>
           ))}
-        </div>
-      </motion.nav>
+        </nav>
+      </motion.header>
 
+      <main>
       {/* Hero Section */}
       <section id="about" className="w-full py-16 sm:py-24 md:py-32 bg-transparent">
         <div className="container max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -449,13 +451,21 @@ export default function Portfolio() {
               transition={{ duration: 0.6 }}
               className="space-y-6 w-full"
             >
-              <motion.img
-                src="/pfp.jpg"
-                alt="Amit Boodhoo"
-                className="w-24 h-24 sm:w-32 sm:h-32 rounded-full shadow-lg mx-auto object-cover"
+              <motion.div
+                className="w-24 h-24 sm:w-32 sm:h-32 rounded-full mx-auto"
                 whileHover={{ scale: 1.1, boxShadow: "0 0 30px rgba(99,102,241,0.4)" }}
                 transition={{ duration: 0.3 }}
-              />
+              >
+                <Image
+                  src="/pfp.jpg"
+                  alt="Amit Boodhoo"
+                  width={128}
+                  height={128}
+                  preload
+                  sizes="(max-width: 640px) 96px, 128px"
+                  className="w-24 h-24 sm:w-32 sm:h-32 rounded-full shadow-lg mx-auto object-cover"
+                />
+              </motion.div>
 
               <motion.h1
                 className={`text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold tracking-tighter ${textColors[theme]}`}
@@ -579,6 +589,10 @@ export default function Portfolio() {
                   <motion.img
                     src={skill.icon || "/placeholder.svg"}
                     alt={skill.name}
+                    width={48}
+                    height={48}
+                    loading="lazy"
+                    decoding="async"
                     className="w-10 h-10 sm:w-12 sm:h-12 mb-2 object-contain"
                     whileHover={{ rotate: 360, scale: 1.2 }}
                     transition={{ duration: 0.6 }}
@@ -671,10 +685,12 @@ export default function Portfolio() {
                       className={`aspect-video relative overflow-hidden ${project.containImage ? "bg-[#020a18]" : "bg-transparent"}`}
                       whileHover={{ scale: 1.05 }}
                     >
-                      <img
+                      <Image
                         src={project.image || "/placeholder.svg"}
                         alt={project.title}
-                        className={`w-full h-full ${project.containImage ? "object-contain scale-110" : "object-cover"}`}
+                        fill
+                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                        className={project.containImage ? "object-contain scale-110" : "object-cover"}
                       />
                     <motion.div
                       className="absolute inset-0 bg-black/0 flex flex-col items-center justify-center"
@@ -696,7 +712,7 @@ export default function Portfolio() {
 
                     <CardHeader>
                       <CardTitle className="flex items-start justify-between gap-2 text-lg sm:text-xl">
-                        {project.title}
+                        <h3>{project.title}</h3>
                         <div className="flex shrink-0 space-x-1">
                           <motion.div
                             whileHover={{ scale: 1.2, rotate: 5 }}
@@ -827,12 +843,12 @@ export default function Portfolio() {
                     <CardHeader>
                       <div className="flex items-start gap-4">
                         <div className="flex h-16 w-20 shrink-0 items-center justify-center rounded-xl border border-slate-200/70 bg-white p-2 shadow-sm sm:w-24">
-                          <img src={job.logo} alt={`${job.company} logo`} className="max-h-full w-full object-contain" />
+                          <img src={job.logo} alt={`${job.company} logo`} width={80} height={48} loading="lazy" decoding="async" className="max-h-full w-full object-contain" />
                         </div>
                         <div className="min-w-0 flex-1 space-y-2">
                           <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2">
                             <CardTitle className="text-lg sm:text-xl">
-                              {job.title}
+                              <h3>{job.title}</h3>
                             </CardTitle>
                             <motion.div className="shrink-0" whileHover={{ scale: 1.05 }}>
                               <Badge variant="secondary" className="w-fit">
@@ -878,6 +894,8 @@ export default function Portfolio() {
                                     <motion.img
                                       src={img}
                                       alt={`${job.company} project ${i + 1}`}
+                                      loading="lazy"
+                                      decoding="async"
                                       className="h-24 w-36 object-cover rounded-md border border-white/50 shadow-sm cursor-pointer"
                                       whileHover={{ scale: 1.05 }}
                                     />
@@ -889,6 +907,8 @@ export default function Portfolio() {
                                     <img 
                                       src={img} 
                                       alt={`Full screen ${job.company} project ${i + 1}`} 
+                                      loading="lazy"
+                                      decoding="async"
                                       className="w-full h-auto max-h-[85vh] object-contain rounded-md"
                                     />
                                   </DialogContent>
@@ -984,8 +1004,9 @@ export default function Portfolio() {
                   className="w-full sm:w-auto bg-transparent"
                 >
                   <Link
-                    href="https://www.linkedin.com/in/amit-boodhoo/"
+                    href="https://www.linkedin.com/in/amitboodhoo"
                     target="_blank"
+                    rel="noopener noreferrer"
                   >
                     <Linkedin className="mr-2 h-4 w-4" />
                     Connect on LinkedIn
@@ -996,6 +1017,7 @@ export default function Portfolio() {
           </motion.div>
         </div>
       </section>
+      </main>
 
       {/* Footer */}
       <motion.footer
