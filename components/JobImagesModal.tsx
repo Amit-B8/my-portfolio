@@ -80,16 +80,18 @@ export function JobImagesModal({
             <>
               <button
                 onClick={goToPrev}
+                aria-label="Previous image"
                 className="absolute left-3 top-1/2 -translate-y-1/2 bg-white/80 hover:bg-white text-slate-800 rounded-full p-2 shadow-md transition-all z-10"
               >
-                <ChevronLeft className="h-5 w-5" />
+                <ChevronLeft className="h-5 w-5" aria-hidden="true" />
               </button>
 
               <button
                 onClick={goToNext}
+                aria-label="Next image"
                 className="absolute right-3 top-1/2 -translate-y-1/2 bg-white/80 hover:bg-white text-slate-800 rounded-full p-2 shadow-md transition-all z-10"
               >
-                <ChevronRight className="h-5 w-5" />
+                <ChevronRight className="h-5 w-5" aria-hidden="true" />
               </button>
 
               {/* Counter Indicator */}
