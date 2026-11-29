@@ -23,6 +23,9 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "/",
   },
+  verification: {
+    google: "APNSx3NDTah6oAtEUytmWixPUBH4cIa3JiKApI_vOsQ",
+  },
   robots: {
     index: true,
     follow: true,
@@ -35,20 +38,28 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: "Amit Boodhoo | Portfolio",
-    description: "Interactive portfolio showcasing my software projects and experience.",
+    title: "Amit Boodhoo | Software Engineer & Full Stack Developer",
+    description:
+      "Amit Boodhoo's portfolio featuring full-stack development, embedded systems, IoT projects, and Computer Science and Engineering at the University of Iowa.",
     url: "https://amit-portfolio-sandy.vercel.app/",
     siteName: "Amit Boodhoo Portfolio",
     images: [
       {
         url: "/PortfolioLogo.png",
-        width: 1200,
-        height: 630,
+        width: 1194,
+        height: 835,
         alt: "Amit Boodhoo Portfolio Preview",
       },
     ],
     locale: "en_US",
     type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Amit Boodhoo | Software Engineer & Full Stack Developer",
+    description:
+      "Amit Boodhoo's portfolio featuring full-stack development, embedded systems, IoT projects, and Computer Science and Engineering at the University of Iowa.",
+    images: ["/PortfolioLogo.png"],
   },
 };
 
