@@ -52,6 +52,73 @@ export const metadata: Metadata = {
   },
 };
 
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://amit-portfolio-sandy.vercel.app/#website",
+      url: "https://amit-portfolio-sandy.vercel.app/",
+      name: "Amit Boodhoo Portfolio",
+      inLanguage: "en-US",
+      publisher: {
+        "@id": "https://amit-portfolio-sandy.vercel.app/#person",
+      },
+    },
+    {
+      "@type": "ProfilePage",
+      "@id": "https://amit-portfolio-sandy.vercel.app/#profilepage",
+      url: "https://amit-portfolio-sandy.vercel.app/",
+      name: "Amit Boodhoo | Software Engineer & Full Stack Developer",
+      isPartOf: {
+        "@id": "https://amit-portfolio-sandy.vercel.app/#website",
+      },
+      mainEntity: {
+        "@id": "https://amit-portfolio-sandy.vercel.app/#person",
+      },
+    },
+    {
+      "@type": "Person",
+      "@id": "https://amit-portfolio-sandy.vercel.app/#person",
+      name: "Amit Boodhoo",
+      url: "https://amit-portfolio-sandy.vercel.app/",
+      image: "https://amit-portfolio-sandy.vercel.app/pfp.jpg",
+      email: "mailto:aboodhoo@uiowa.edu",
+      jobTitle: "Software Engineer & Full Stack Developer",
+      description:
+        "Full Stack Developer building web applications and hands-on hardware projects with React, Python, and embedded systems.",
+      affiliation: {
+        "@type": "CollegeOrUniversity",
+        name: "University of Iowa",
+      },
+      knowsAbout: [
+        "Full-Stack Development",
+        "Software Development",
+        "Embedded Systems",
+        "Internet of Things (IoT)",
+        "React",
+        "Next.js",
+        "TypeScript",
+        "Python",
+        "Java",
+        "C++",
+        "Node.js",
+        "PostgreSQL",
+        "Tailwind CSS",
+      ],
+      hasCredential: {
+        "@type": "EducationalOccupationalCredential",
+        name: "Google Cybersecurity Professional Certificate V2",
+        url: "https://www.credly.com/badges/3f317c82-ba85-4393-b617-e3e3b9a57b65/linked_in_profile",
+      },
+      sameAs: [
+        "https://github.com/Amit-B8",
+        "https://www.linkedin.com/in/amitboodhoo",
+      ],
+    },
+  ],
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -62,6 +129,12 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(structuredData).replace(/</g, "\\u003c"),
+          }}
+        />
         {children}
       </body>
     </html>
