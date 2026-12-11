@@ -320,24 +320,27 @@ export function ProjectDetailsPage({
             )}
 
           {/* Action Buttons */}
+          {(project.githubUrl !== "#" || (project.liveUrl && project.liveUrl !== "#")) && (
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.4, delay: 0.6 }}
             className="flex flex-col sm:flex-row gap-4 pt-6"
           >
-            <motion.div
-              whileHover={{ scale: 1.02 }}
-              whileTap={{ scale: 0.98 }}
-              className="flex-1"
-            >
-              <Button asChild className="w-full h-12 text-base">
-                <Link href={project.githubUrl} target="_blank" rel="noopener noreferrer">
-                  <Github className="mr-2 h-5 w-5" />
-                  View Code on GitHub
-                </Link>
-              </Button>
-            </motion.div>
+            {project.githubUrl && project.githubUrl !== "#" && (
+              <motion.div
+                whileHover={{ scale: 1.02 }}
+                whileTap={{ scale: 0.98 }}
+                className="flex-1"
+              >
+                <Button asChild className="w-full h-12 text-base">
+                  <Link href={project.githubUrl} target="_blank" rel="noopener noreferrer">
+                    <Github className="mr-2 h-5 w-5" />
+                    View Code on GitHub
+                  </Link>
+                </Button>
+              </motion.div>
+            )}
 
             {project.liveUrl && project.liveUrl !== "#" && (
               <motion.div
@@ -358,6 +361,7 @@ export function ProjectDetailsPage({
               </motion.div>
             )}
           </motion.div>
+          )}
         </motion.div>
       </div>
       </motion.div>
