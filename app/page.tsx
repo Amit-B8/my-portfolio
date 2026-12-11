@@ -1,6 +1,6 @@
 "use client"
 
-import { useState, useEffect } from "react"
+import { useState, useEffect, useRef } from "react"
 import { motion } from "framer-motion"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
@@ -31,6 +31,33 @@ export default function Portfolio() {
     }
   }
   const [selectedProject, setSelectedProject] = useState<typeof projects[0] | null>(null)
+  const [themeOpen, setThemeOpen] = useState(false)
+  const pushedProjectHistoryRef = useRef(false)
+
+  const openProject = (project: typeof projects[0]) => {
+    window.history.pushState({ projectTitle: project.title }, "")
+    pushedProjectHistoryRef.current = true
+    setSelectedProject(project)
+  }
+
+  const closeProject = () => {
+    setSelectedProject(null)
+    if (pushedProjectHistoryRef.current) {
+      pushedProjectHistoryRef.current = false
+      window.history.back()
+    }
+  }
+
+  useEffect(() => {
+    const handlePopState = () => {
+      if (pushedProjectHistoryRef.current) {
+        pushedProjectHistoryRef.current = false
+        setSelectedProject(null)
+      }
+    }
+    window.addEventListener("popstate", handlePopState)
+    return () => window.removeEventListener("popstate", handlePopState)
+  }, [])
   
   // Track which experience card has its image gallery open
   const [expandedJobs, setExpandedJobs] = useState<Record<number, boolean>>({})
@@ -403,7 +430,7 @@ export default function Portfolio() {
         y: -4,
         boxShadow: "0 20px 40px rgba(99,102,241,0.2)",
       }}
-      onClick={() => setSelectedProject(project)}
+      onClick={() => openProject(project)}
       className="cursor-pointer"
     >
       <Card className="overflow-hidden h-full bg-white/60 backdrop-blur-sm border-white/60 hover:border-slate-300/70 transition-colors relative group">
@@ -516,7 +543,7 @@ export default function Portfolio() {
             aria-label={`View details about ${project.title}`}
             onClick={(event) => {
               event.stopPropagation()
-              setSelectedProject(project)
+              openProject(project)
             }}
           >
             View project <ArrowRight className="ml-2 h-4 w-4" />
@@ -588,8 +615,15 @@ export default function Portfolio() {
                 className="flex items-center space-x-2"
                 whileHover={{ scale: 1.05 }}
               >
-                <Palette className="h-4 w-4" />
-                <Select value={theme} onValueChange={setTheme}>
+                <button
+                  type="button"
+                  onClick={() => setThemeOpen((prev) => !prev)}
+                  aria-label="Open color theme menu"
+                  className="cursor-pointer rounded p-0.5 hover:bg-slate-100 transition-colors"
+                >
+                  <Palette className="h-4 w-4" aria-hidden="true" />
+                </button>
+                <Select value={theme} onValueChange={setTheme} open={themeOpen} onOpenChange={setThemeOpen}>
                   <SelectTrigger aria-label="Color theme" className="w-30 sm:w-30">
                     <SelectValue />
                   </SelectTrigger>
@@ -1093,7 +1127,7 @@ export default function Portfolio() {
       {selectedProject && (
         <ProjectDetailsPage
           project={selectedProject}
-          onBack={() => setSelectedProject(null)}
+          onBack={closeProject}
           theme={theme}
         />
       )}
