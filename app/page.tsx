@@ -188,35 +188,6 @@ export default function Portfolio() {
         "A major challenge was eliminating network jitter to ensure the physical controls felt instantaneous. This was solved by configuring a dedicated local access point to isolate the WebSocket traffic, bringing latency down to near-zero.\n\nOn the edge logic side, translating raw analog sensor data into clean, predictable triggers required writing custom software filtering. This included hardware FSR debouncing and implementing a 10-second rolling window to smooth the motion magnitude and prevent false positives. Additionally, constructing the physical prototype required hands-on fabrication, including precision soldering and component desoldering to successfully integrate the MPU6050 and voltage-divider circuitry into a wearable form factor."
     },
     {
-      title: "Pong Arcade Console",
-      description:
-        "A standalone hardware Pong arcade console built entirely from scratch using bare-metal C on an ATmega328P microcontroller, completely bypassing Arduino libraries. Features a custom finite state machine for game logic, dual I2C LCD screens, analog joystick input, and a four-player tournament mode displayed on a 16x16 SPI LED matrix.",
-      detailedDescription:
-        "This Embedded Systems project pushed past standard curriculum by integrating multiple communication protocols and peripherals simultaneously. The system uses a hardware-timed finite state machine (1 ms tick via Timer0 in CTC mode) to ensure non-blocking, responsive gameplay. It reads analog joysticks via the ADC for precise paddle control, drives a 16x16 LED matrix via direct SPI register manipulation, and communicates with two separate LCDs simultaneously over a shared I2C bus (TWI). The game features accurate ball physics, score tracking, and a full four-player bracket tournament mode.",
-      technologies: ["C", "ATmega328P (AVR)", "SPI", "I2C/TWI", "ADC", "Hardware Timers", "Finite State Machines"],
-      githubUrl: "https://github.com/Amit-B8/Pong-Arcade-Console", 
-      liveUrl: "#", 
-      image: "/Pong.jpg",
-      challengesFaced:
-        "A major challenge was achieving real-time responsiveness without using blocking delay() functions. This was solved by designing a non-blocking Finite State Machine (FSM) triggered by a 1ms hardware timer interrupt, allowing the system to handle ADC polling, matrix rendering, and LCD updates simultaneously.\n\nHardware idiosyncrasies also required software workarounds. One joystick experienced severe mechanical drift; I mitigated this by implementing an initial calibration routine that established a dynamic center-point, paired with a custom deadzone. Additionally, controlling two LCDs on limited pins required implementing bare-metal TWI/I2C communication to drive PCF8574 backpacks, saving crucial GPIO pins for the SPI display and analog inputs.",
-    },
-    {
-      title: "Auto-Turn Cylinder (Assistive Tech)",
-      description:
-        "A motorized, ergonomic key-turning device engineered during a 48-hour Make-a-Thon. Designed to help users with severe hand disabilities bypass painful door-unlocking motions, featuring a programmatically CAD-designed housing, Arduino-controlled micro-servo, and a companion interactive 3D web application.",
-      detailedDescription:
-        "Engineered under a strict 48-hour deadline, this project combined rapid hardware prototyping with full-stack web development. With zero prior 3D modeling experience, I learned Python-based parametric CAD (CadQuery) on the fly to programmatically design the device's housing. By translating digital caliper measurements into code, I generated exact-tolerance internal compartments for a 9V battery, custom PCB, and high-torque micro-servo. The physical hardware is driven by C++ on an Arduino, while a companion product landing page built with React, Next.js, and Three.js renders our interactive 3D designs directly in the browser for technical demonstrations.",
-      technologies: ["Python (CadQuery)", "React.js", "Next.js", "Three.js", "C++ (Arduino)", "Hardware Integration", "Rapid Prototyping"],
-      githubUrl: "https://github.com/Amit-B8/Make-a-Thon", 
-      liveUrl: "https://v0-auto-turn-cylinder-landing-page.vercel.app/?_vercel_share=Ta9C7uh9CEP9RAEk3R3RDBPYXhPAGPf7",   
-      image: "/MakeAThon.jpg", 
-      images: [
-        "/AutoCylinder.jpg?height=200&width=300", 
-      ],
-      challengesFaced:
-      "We were working under a strict 48-hour deadline, which made traditional 3D printing iteration nearly impossible. We were also entering a mostly mechanical engineering competition with little to no CAD experience, so I had to teach myself CAD quickly as well as figure out how to 3D print within a very short timeframe, which took a while to get comfortable with. To work within the time constraints, I optimized the CAD models by reducing unnecessary Z-height and designed a low-profile speed sleeve with 0.8 mm walls, which brought print times down from hours to under 15 minutes. On the electronics side, fitting everything into a tight housing required hardware workarounds, so we used the microcontroller’s internal pull-up resistors to eliminate the need for external breadboard wiring. Because of the time pressure, we went through multiple failed concepts, including manual grippers and test cup designs, before landing on a working approach. I documented these iterations in an open-source GitHub “graveyard” to show the full design process and not just the final result."
-    },
-    {
       title: "DevBox",
       description:
         "A browser-based toolkit that brings developer utilities, engineering calculators, and everyday tools into one place. Features JSON and Markdown conversion, PDF merging, image conversion, and secure password generation in a clean, responsive interface.",
@@ -231,6 +202,19 @@ export default function Portfolio() {
         "Building tools for different subjects meant handling different inputs, calculations, and outputs while keeping the interface consistent. Each tool needed clear controls and useful feedback so users could move between tasks without having to learn a new layout every time.\n\nThe password generator required careful handling of randomness. I used the Web Crypto API to generate random values, avoided bias when selecting characters, and ensured every selected character group was included. I then shuffled the result so required characters would not appear in predictable positions.\n\nFor file utilities, I used pdf-lib to merge PDFs and the Canvas API to convert images directly in the browser. This involved managing file inputs, generating downloadable results, and handling errors while keeping the steps straightforward for users.",
     },
     {
+      title: "Pong Arcade Console",
+      description:
+        "A standalone hardware Pong arcade console built entirely from scratch using bare-metal C on an ATmega328P microcontroller, completely bypassing Arduino libraries. Features a custom finite state machine for game logic, dual I2C LCD screens, analog joystick input, and a four-player tournament mode displayed on a 16x16 SPI LED matrix.",
+      detailedDescription:
+        "This Embedded Systems project pushed past standard curriculum by integrating multiple communication protocols and peripherals simultaneously. The system uses a hardware-timed finite state machine (1 ms tick via Timer0 in CTC mode) to ensure non-blocking, responsive gameplay. It reads analog joysticks via the ADC for precise paddle control, drives a 16x16 LED matrix via direct SPI register manipulation, and communicates with two separate LCDs simultaneously over a shared I2C bus (TWI). The game features accurate ball physics, score tracking, and a full four-player bracket tournament mode.",
+      technologies: ["C", "ATmega328P (AVR)", "SPI", "I2C/TWI", "ADC", "Hardware Timers", "Finite State Machines"],
+      githubUrl: "https://github.com/Amit-B8/Pong-Arcade-Console", 
+      liveUrl: "#", 
+      image: "/Pong.jpg",
+      challengesFaced:
+        "A major challenge was achieving real-time responsiveness without using blocking delay() functions. This was solved by designing a non-blocking Finite State Machine (FSM) triggered by a 1ms hardware timer interrupt, allowing the system to handle ADC polling, matrix rendering, and LCD updates simultaneously.\n\nHardware idiosyncrasies also required software workarounds. One joystick experienced severe mechanical drift; I mitigated this by implementing an initial calibration routine that established a dynamic center-point, paired with a custom deadzone. Additionally, controlling two LCDs on limited pins required implementing bare-metal TWI/I2C communication to drive PCF8574 backpacks, saving crucial GPIO pins for the SPI display and analog inputs.",
+    },
+    {
       title: "FlashQuest",
       description:
         "A gamified flashcard application where study habits directly impact a digital pet's survival. Features real-time lifespan mechanics powered by flashcard mastery, a coin economy for learning rewards, and persistent state management.",
@@ -242,6 +226,52 @@ export default function Portfolio() {
       image: "/FlashQuestLogo.png",
       challengesFaced:
         "The main challenge was synchronizing the Web Speech API with the flashcard state management without creating race conditions. I had to implement a queue system for speech recognition events and debounce the API calls to prevent duplicate submissions. Another significant hurdle was maintaining the pet's animation smoothness while managing frequent state updates. I solved this by separating the animation state from the data state, allowing the UI to update independently.\n\nPersistent state management across browser sessions required implementing localStorage efficiently without blocking the main thread. I used a custom hook with async operations to ensure the app remained responsive even with large datasets.",
+    },
+    {
+      title: "MorseKey",
+      description:
+        "A five-layer Morse code communicator connecting an ESP32 to a live web app over USB serial. Tap Morse on the board's BOOT button to see live decoded text in the browser, or type a message online to blink it back on the ESP32 LED.",
+      detailedDescription:
+        "MorseKey is a full-stack embedded and web system built with a 4-person team around a shared Interface Control Document (ICD). On the hardware side, C firmware on an ESP32 (FreeRTOS / ESP-IDF) debounces physical button presses, times dots, dashes, and letter/word gaps down to the microsecond, and drives a four-state LED state machine.\n\nA TypeScript serial bridge exchanges checksummed, sequence-numbered frames with the ESP32 and auto-reconnects if the USB cable is unplugged. A Node.js (Fastify) + SQLite backend stores live text, message history, and playback commands, pushing real-time updates to the browser via Server-Sent Events (SSE). On the team, I built the ESP32 Morse input and decoding pipeline with C unit tests, plus the web app's live Morse preview, timed simulator, and saved-message recall.",
+      technologies: [
+        "C (ESP-IDF / FreeRTOS)",
+        "ESP32",
+        "TypeScript",
+        "Node.js (Fastify)",
+        "SQLite",
+        "Server-Sent Events",
+        "Vitest",
+      ],
+      githubUrl: "#",
+      liveUrl: "#",
+      image: "/MorseKeyCircuit.jpg",
+      challengesFaced:
+        "Keeping all five layers synchronized during disconnects or freezes required careful failure recovery. The bridge runs a HELLO/READY handshake with 2-second heartbeats so the board's LED only lights when the full stack is healthy, while an ESP32 task watchdog resets the controller if a task stalls.\n\nTo develop and test without always needing physical hardware, we built a protocol-compatible board simulator and ran 215 automated TypeScript tests alongside 11 C firmware unit test suites.",
+    },
+    {
+      title: "Two-Probe Temperature Monitor",
+      description:
+        "A portable, battery-powered ESP32 thermometer with two waterproof DS18B20 probes, a local 16×2 LCD, and a Next.js live dashboard. Features a custom 3D-printed enclosure, 300-second rolling history graph, and automated email threshold alerts.",
+      detailedDescription:
+        "Designed and built in a 4-person team, this instrument measures two independent temperature channels and displays readings both locally on a 16×2 I2C LCD and over Wi-Fi on a Next.js 16 / React 19 web dashboard.\n\nThe ESP32 samples both DS18B20 probes every second using non-blocking conversion states, buffers 300 seconds of readings in RAM for reconnect recovery, and handles probe unplug/replug events without resetting. The web app renders a custom SVG 300-second chart, supports °C/°F switching, toggles hardware LCD rows remotely, and sends threshold alerts via Nodemailer and Gmail SMTP. My work focused on the initial web UI, simulated telemetry mode for parallel testing, email alert thresholds, and hardware soldering and integration.",
+      technologies: [
+        "C++ (Arduino / FreeRTOS)",
+        "ESP32",
+        "Next.js",
+        "React",
+        "TypeScript",
+        "Tailwind CSS",
+        "Nodemailer",
+        "CadQuery",
+      ],
+      githubUrl: "#",
+      liveUrl: "#",
+      image: "/TempMonitor.jpg",
+      images: [
+        "/TempMonitorDashboard.jpg",
+      ],
+      challengesFaced:
+        "Separating sensor faults from Wi-Fi drops was key during bring-up: we used separate 1-Wire buses on GPIO25/26, debounced tactile buttons, and distinguished unplugged probes from valid off-scale readings so the chart shows real gaps instead of false zeros.\n\nOn the hardware side, fitting the ESP32, PowerBoost 1000C, 2000 mAh LiPo battery, I2C level shifter, and detachable 3-pin probe connectors into a compact CadQuery 3D-printed enclosure required multiple connector and carrier fit revisions.",
     },
     {
       title: "MemeMachine",
@@ -271,6 +301,22 @@ export default function Portfolio() {
       image: "/Asteroids.png",
       challengesFaced:
         "Implementing accurate collision detection between irregular polygon shapes was the biggest challenge. I had to use Separating Axis Theorem (SAT) to efficiently detect collisions between asteroids and bullets. Performance optimization was also critical since the game can have dozens of asteroids on screen simultaneously.",
+    },
+    {
+      title: "Auto-Turn Cylinder (Assistive Tech)",
+      description:
+        "A motorized, ergonomic key-turning device engineered during a 48-hour Make-a-Thon. Designed to help users with severe hand disabilities bypass painful door-unlocking motions, featuring a programmatically CAD-designed housing, Arduino-controlled micro-servo, and a companion interactive 3D web application.",
+      detailedDescription:
+        "Engineered under a strict 48-hour deadline, this project combined rapid hardware prototyping with full-stack web development. With zero prior 3D modeling experience, I learned Python-based parametric CAD (CadQuery) on the fly to programmatically design the device's housing. By translating digital caliper measurements into code, I generated exact-tolerance internal compartments for a 9V battery, custom PCB, and high-torque micro-servo. The physical hardware is driven by C++ on an Arduino, while a companion product landing page built with React, Next.js, and Three.js renders our interactive 3D designs directly in the browser for technical demonstrations.",
+      technologies: ["Python (CadQuery)", "React.js", "Next.js", "Three.js", "C++ (Arduino)", "Hardware Integration", "Rapid Prototyping"],
+      githubUrl: "https://github.com/Amit-B8/Make-a-Thon", 
+      liveUrl: "https://v0-auto-turn-cylinder-landing-page.vercel.app/?_vercel_share=Ta9C7uh9CEP9RAEk3R3RDBPYXhPAGPf7",   
+      image: "/MakeAThon.jpg", 
+      images: [
+        "/AutoCylinder.jpg?height=200&width=300", 
+      ],
+      challengesFaced:
+      "We were working under a strict 48-hour deadline, which made traditional 3D printing iteration nearly impossible. We were also entering a mostly mechanical engineering competition with little to no CAD experience, so I had to teach myself CAD quickly as well as figure out how to 3D print within a very short timeframe, which took a while to get comfortable with. To work within the time constraints, I optimized the CAD models by reducing unnecessary Z-height and designed a low-profile speed sleeve with 0.8 mm walls, which brought print times down from hours to under 15 minutes. On the electronics side, fitting everything into a tight housing required hardware workarounds, so we used the microcontroller’s internal pull-up resistors to eliminate the need for external breadboard wiring. Because of the time pressure, we went through multiple failed concepts, including manual grippers and test cup designs, before landing on a working approach. I documented these iterations in an open-source GitHub “graveyard” to show the full design process and not just the final result."
     },
     {
       title: "InkRush",
@@ -346,6 +392,139 @@ export default function Portfolio() {
       // images: ["/BO3Logo.jpg", "/BO3Logo.jpg"],
     },
   ]
+
+  const renderProjectCard = (project: typeof projects[0], index: number) => (
+    <motion.div
+      key={project.title}
+      initial={{ opacity: 0, y: 20 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.3, delay: index * 0.05 }}
+      whileHover={{
+        y: -4,
+        boxShadow: "0 20px 40px rgba(99,102,241,0.2)",
+      }}
+      onClick={() => setSelectedProject(project)}
+      className="cursor-pointer"
+    >
+      <Card className="overflow-hidden h-full bg-white/60 backdrop-blur-sm border-white/60 hover:border-slate-300/70 transition-colors relative group">
+        <motion.div
+          className={`aspect-video relative overflow-hidden ${project.containImage ? "bg-[#020a18]" : "bg-transparent"}`}
+          whileHover={{ scale: 1.05 }}
+        >
+          <Image
+            src={project.image || "/placeholder.svg"}
+            alt={project.title}
+            fill
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+            className={project.containImage ? "object-contain scale-110" : "object-cover"}
+          />
+          <motion.div
+            className="absolute inset-0 bg-black/0 flex flex-col items-center justify-center"
+            whileHover={{ backgroundColor: "rgba(0,0,0,0.4)" }}
+            transition={{ duration: 0.2 }}
+          >
+            <motion.div
+              initial={{ opacity: 0, scale: 0.8 }}
+              whileHover={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.2 }}
+              className="text-center"
+            >
+              <p className="text-white font-semibold text-base">
+                Click to view details
+              </p>
+            </motion.div>
+          </motion.div>
+        </motion.div>
+
+        <CardHeader>
+          <CardTitle className="flex items-start justify-between gap-2 text-lg sm:text-xl">
+            <h3>{project.title}</h3>
+            <div className="flex shrink-0 space-x-1">
+              {project.githubUrl && project.githubUrl !== "#" && (
+                <motion.div
+                  whileHover={{ scale: 1.2, rotate: 5 }}
+                  whileTap={{ scale: 0.9 }}
+                  onClick={(e) => e.stopPropagation()}
+                >
+                  <Button
+                    variant="ghost"
+                    size="icon"
+                    asChild
+                    title="View Code"
+                  >
+                    <Link
+                      href={project.githubUrl}
+                      aria-label={`View ${project.title} on GitHub`}
+                      rel="noopener noreferrer"
+                      target="_blank"
+                    >
+                      <Github className="h-4 w-4" />
+                    </Link>
+                  </Button>
+                </motion.div>
+              )}
+
+              {project.liveUrl !== "#" && (
+                <motion.div
+                  whileHover={{ scale: 1.2, rotate: 5 }}
+                  whileTap={{ scale: 0.9 }}
+                  onClick={(e) => e.stopPropagation()}
+                >
+                  <Button
+                    variant="ghost"
+                    size="icon"
+                    asChild
+                    title="Live Demo"
+                  >
+                    <Link
+                      href={project.liveUrl}
+                      aria-label={`Try ${project.title}`}
+                      rel="noopener noreferrer"
+                      target="_blank"
+                    >
+                      <ExternalLink className="h-4 w-4" />
+                    </Link>
+                  </Button>
+                </motion.div>
+              )}
+            </div>
+          </CardTitle>
+          <CardDescription className="text-sm leading-relaxed line-clamp-4">
+            {project.description}
+          </CardDescription>
+        </CardHeader>
+
+        <CardContent className="mt-auto space-y-5">
+          <div className="flex flex-wrap gap-2">
+            {project.technologies.map((tech, techIndex) => (
+              <motion.div
+                key={techIndex}
+                whileHover={{ scale: 1.05 }}
+              >
+                <Badge
+                  variant="outline"
+                  className="text-xs bg-white/50 hover:bg-white/80"
+                >
+                  {tech}
+                </Badge>
+              </motion.div>
+            ))}
+          </div>
+          <Button
+            variant="ghost"
+            className="px-0 hover:bg-transparent hover:underline underline-offset-4"
+            aria-label={`View details about ${project.title}`}
+            onClick={(event) => {
+              event.stopPropagation()
+              setSelectedProject(project)
+            }}
+          >
+            View project <ArrowRight className="ml-2 h-4 w-4" />
+          </Button>
+        </CardContent>
+      </Card>
+    </motion.div>
+  )
 
   return (
     <div
@@ -667,136 +846,7 @@ export default function Portfolio() {
             </div>
 
             <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {projects.map((project, index) => (
-                <motion.div
-                  key={index}
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.3, delay: index * 0.05 }}
-                  whileHover={{
-                    y: -4,
-                    boxShadow: "0 20px 40px rgba(99,102,241,0.2)",
-                  }}
-                  onClick={() => setSelectedProject(project)}
-                  className="cursor-pointer"
-                >
-                  <Card className="overflow-hidden h-full bg-white/60 backdrop-blur-sm border-white/60 hover:border-slate-300/70 transition-colors relative group">
-                    <motion.div
-                      className={`aspect-video relative overflow-hidden ${project.containImage ? "bg-[#020a18]" : "bg-transparent"}`}
-                      whileHover={{ scale: 1.05 }}
-                    >
-                      <Image
-                        src={project.image || "/placeholder.svg"}
-                        alt={project.title}
-                        fill
-                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                        className={project.containImage ? "object-contain scale-110" : "object-cover"}
-                      />
-                    <motion.div
-                      className="absolute inset-0 bg-black/0 flex flex-col items-center justify-center"
-                      whileHover={{ backgroundColor: "rgba(0,0,0,0.4)" }}
-                      transition={{ duration: 0.2 }}
-                    >
-                      <motion.div
-                        initial={{ opacity: 0, scale: 0.8 }}
-                        whileHover={{ opacity: 1, scale: 1 }}
-                        transition={{ duration: 0.2 }}
-                        className="text-center"
-                      >
-                        <p className="text-white font-semibold text-base">
-                          Click to view details
-                        </p>
-                      </motion.div>
-                    </motion.div>
-                    </motion.div>
-
-                    <CardHeader>
-                      <CardTitle className="flex items-start justify-between gap-2 text-lg sm:text-xl">
-                        <h3>{project.title}</h3>
-                        <div className="flex shrink-0 space-x-1">
-                          <motion.div
-                            whileHover={{ scale: 1.2, rotate: 5 }}
-                            whileTap={{ scale: 0.9 }}
-                            onClick={(e) => e.stopPropagation()}
-                          >
-                            <Button
-                              variant="ghost"
-                              size="icon"
-                              asChild
-                              title="View Code"
-                            >
-                              <Link
-                                href={project.githubUrl}
-                                aria-label={`View ${project.title} on GitHub`}
-                                rel="noopener noreferrer"
-                                target="_blank"
-                              >
-                                <Github className="h-4 w-4" />
-                              </Link>
-                            </Button>
-                          </motion.div>
-
-                          {project.liveUrl !== "#" && (
-                            <motion.div
-                              whileHover={{ scale: 1.2, rotate: 5 }}
-                              whileTap={{ scale: 0.9 }}
-                              onClick={(e) => e.stopPropagation()}
-                            >
-                              <Button
-                                variant="ghost"
-                                size="icon"
-                                asChild
-                                title="Live Demo"
-                              >
-                                <Link
-                                  href={project.liveUrl}
-                                  aria-label={`Try ${project.title}`}
-                                  rel="noopener noreferrer"
-                                  target="_blank"
-                                >
-                                  <ExternalLink className="h-4 w-4" />
-                                </Link>
-                              </Button>
-                            </motion.div>
-                          )}
-                        </div>
-                      </CardTitle>
-                      <CardDescription className="text-sm leading-relaxed line-clamp-4">
-                        {project.description}
-                      </CardDescription>
-                    </CardHeader>
-
-                    <CardContent className="mt-auto space-y-5">
-                      <div className="flex flex-wrap gap-2">
-                        {project.technologies.map((tech, techIndex) => (
-                          <motion.div
-                            key={techIndex}
-                            whileHover={{ scale: 1.05 }}
-                          >
-                            <Badge
-                              variant="outline"
-                              className="text-xs bg-white/50 hover:bg-white/80"
-                            >
-                              {tech}
-                            </Badge>
-                          </motion.div>
-                        ))}
-                      </div>
-                      <Button
-                        variant="ghost"
-                        className="px-0 hover:bg-transparent hover:underline underline-offset-4"
-                        aria-label={`View details about ${project.title}`}
-                        onClick={(event) => {
-                          event.stopPropagation()
-                          setSelectedProject(project)
-                        }}
-                      >
-                        View project <ArrowRight className="ml-2 h-4 w-4" />
-                      </Button>
-                    </CardContent>
-                  </Card>
-                </motion.div>
-              ))}
+              {projects.map((project, index) => renderProjectCard(project, index))}
             </div>
           </motion.div>
         </div>
