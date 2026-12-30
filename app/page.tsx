@@ -201,22 +201,6 @@ export default function Portfolio() {
         "A major challenge was achieving real-time responsiveness without using blocking delay() functions. This was solved by designing a non-blocking Finite State Machine (FSM) triggered by a 1ms hardware timer interrupt, allowing the system to handle ADC polling, matrix rendering, and LCD updates simultaneously.\n\nHardware idiosyncrasies also required software workarounds. One joystick experienced severe mechanical drift; I mitigated this by implementing an initial calibration routine that established a dynamic center-point, paired with a custom deadzone. Additionally, controlling two LCDs on limited pins required implementing bare-metal TWI/I2C communication to drive PCF8574 backpacks, saving crucial GPIO pins for the SPI display and analog inputs.",
     },
     {
-      title: "Auto-Turn Cylinder (Assistive Tech)",
-      description:
-        "A motorized, ergonomic key-turning device engineered during a 48-hour Make-a-Thon. Designed to help users with severe hand disabilities bypass painful door-unlocking motions, featuring a programmatically CAD-designed housing, Arduino-controlled micro-servo, and a companion interactive 3D web application.",
-      detailedDescription:
-        "Engineered under a strict 48-hour deadline, this project combined rapid hardware prototyping with full-stack web development. With zero prior 3D modeling experience, I learned Python-based parametric CAD (CadQuery) on the fly to programmatically design the device's housing. By translating digital caliper measurements into code, I generated exact-tolerance internal compartments for a 9V battery, custom PCB, and high-torque micro-servo. The physical hardware is driven by C++ on an Arduino, while a companion product landing page built with React, Next.js, and Three.js renders our interactive 3D designs directly in the browser for technical demonstrations.",
-      technologies: ["Python (CadQuery)", "React.js", "Next.js", "Three.js", "C++ (Arduino)", "Hardware Integration", "Rapid Prototyping"],
-      githubUrl: "https://github.com/Amit-B8/Make-a-Thon", 
-      liveUrl: "https://v0-auto-turn-cylinder-landing-page.vercel.app/?_vercel_share=Ta9C7uh9CEP9RAEk3R3RDBPYXhPAGPf7",   
-      image: "/MakeAThon.jpg", 
-      images: [
-        "/AutoCylinder.jpg?height=200&width=300", 
-      ],
-      challengesFaced:
-      "We were working under a strict 48-hour deadline, which made traditional 3D printing iteration nearly impossible. We were also entering a mostly mechanical engineering competition with little to no CAD experience, so I had to teach myself CAD quickly as well as figure out how to 3D print within a very short timeframe, which took a while to get comfortable with. To work within the time constraints, I optimized the CAD models by reducing unnecessary Z-height and designed a low-profile speed sleeve with 0.8 mm walls, which brought print times down from hours to under 15 minutes. On the electronics side, fitting everything into a tight housing required hardware workarounds, so we used the microcontroller’s internal pull-up resistors to eliminate the need for external breadboard wiring. Because of the time pressure, we went through multiple failed concepts, including manual grippers and test cup designs, before landing on a working approach. I documented these iterations in an open-source GitHub “graveyard” to show the full design process and not just the final result."
-    },
-    {
       title: "DevBox",
       description:
         "A collection of 30+ browser-based tools for everyday tasks, study, and technical work. Includes PDF and image processing, code and data converters, and calculators for engineering, mathematics, healthcare reference, and finance, with search and saved favorites.",
@@ -236,6 +220,22 @@ export default function Portfolio() {
       ],
       challengesFaced:
         "Building tools for different subjects meant handling varied inputs and outputs while keeping the interface consistent. Reusable components provide common controls and feedback, while a centralized tool registry supports discovery across the growing collection.\n\nFor file utilities, I used pdf-lib and the Canvas API to process PDFs and images locally in the browser. Managing file inputs, downloadable results, and error states kept these workflows straightforward. PDF libraries and the Monaco editor load on demand. The password generator uses the Web Crypto API, avoids biased character selection, includes each selected character group, and shuffles the result.\n\nAs the collection grew, automated checks helped cover both calculation logic and browser workflows. Node unit tests check core utilities, while Playwright exercises file uploads, downloads, saved favorites, and mobile layouts. GitHub Actions runs these checks alongside type checking and the production build.",
+    },
+    {
+      title: "Motorized Key Turner | Accessibility Engineering Make-a-Thon",
+      description:
+        "A motorized, ergonomic key-turning device engineered during a 48-hour Make-a-Thon. Designed to help users with severe hand disabilities bypass painful door-unlocking motions, featuring a programmatically CAD-designed housing, Arduino-controlled micro-servo, and a companion interactive 3D web application.",
+      detailedDescription:
+        "Engineered under a strict 48-hour deadline, this project combined rapid hardware prototyping with full-stack web development. With zero prior 3D modeling experience, I learned Python-based parametric CAD (CadQuery) on the fly to programmatically design the device's housing. By translating digital caliper measurements into code, I generated exact-tolerance internal compartments for a 9V battery, custom PCB, and high-torque micro-servo. The physical hardware is driven by C++ on an Arduino, while a companion product landing page built with React, Next.js, and Three.js renders our interactive 3D designs directly in the browser for technical demonstrations.",
+      technologies: ["Python (CadQuery)", "React.js", "Next.js", "Three.js", "C++ (Arduino)", "Hardware Integration", "Rapid Prototyping"],
+      githubUrl: "https://github.com/Amit-B8/Make-a-Thon", 
+      liveUrl: "https://v0-auto-turn-cylinder-landing-page.vercel.app/?_vercel_share=Ta9C7uh9CEP9RAEk3R3RDBPYXhPAGPf7",   
+      image: "/MakeAThon.jpg", 
+      images: [
+        "/AutoCylinder.jpg?height=200&width=300", 
+      ],
+      challengesFaced:
+      "We were working under a strict 48-hour deadline, which made traditional 3D printing iteration nearly impossible. We were also entering a mostly mechanical engineering competition with little to no CAD experience, so I had to teach myself CAD quickly as well as figure out how to 3D print within a very short timeframe, which took a while to get comfortable with. To work within the time constraints, I optimized the CAD models by reducing unnecessary Z-height and designed a low-profile speed sleeve with 0.8 mm walls, which brought print times down from hours to under 15 minutes. On the electronics side, fitting everything into a tight housing required hardware workarounds, so we used the microcontroller’s internal pull-up resistors to eliminate the need for external breadboard wiring. Because of the time pressure, we went through multiple failed concepts, including manual grippers and test cup designs, before landing on a working approach. I documented these iterations in an open-source GitHub “graveyard” to show the full design process and not just the final result."
     },
     {
       title: "FlashQuest",
