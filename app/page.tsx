@@ -219,16 +219,23 @@ export default function Portfolio() {
     {
       title: "DevBox",
       description:
-        "A browser-based toolkit that brings developer utilities, engineering calculators, and everyday tools into one place. Features JSON and Markdown conversion, PDF merging, image conversion, and secure password generation in a clean, responsive interface.",
+        "A collection of 30+ browser-based tools for everyday tasks, study, and technical work. Includes PDF and image processing, code and data converters, and calculators for engineering, mathematics, healthcare reference, and finance, with search and saved favorites.",
       detailedDescription:
-        "DevBox is a collection of browser-based tools for students, programmers, engineers, and anyone who needs a quick utility for class, work, or everyday life. It brings together engineering tools, math calculators, medical reference calculators, finance tools, and file utilities in one place.\n\nWhether you're working with code, checking a calculation for class, planning a budget, or combining documents, DevBox makes it easy to find the tool you need. The app includes dedicated pages for each tool, interactive code editors where useful, and browser-based PDF and image processing that keeps files on your device.",
+        "DevBox brings together 30+ browser-based tools for students, developers, and anyone who needs a quick utility for work or everyday life. Tools range from PDF splitting and image conversion to JSON, Markdown, and CSV conversion, number system conversion, and resistor color decoding. Engineering, mathematics, healthcare reference, and finance calculators round out the collection.\n\nSearch and category filters help users find a tool, while Favorites and Recently Used shortcuts make repeat tasks easier. Each tool has its own page, with interactive editors where useful and layouts for desktop and mobile. PDF and image processing runs locally in the browser, keeping those files on the user's device.",
       technologies: ["React", "Next.js", "TypeScript", "Tailwind CSS", "Monaco Editor", "pdf-lib", "Web Crypto API"],
       githubUrl: "https://github.com/Amit-B8/DevBox",
       liveUrl: "https://devbox-bem.pages.dev/",
-      image: "/DevBox.png",
+      image: "/devbox/homepage-desktop.png",
       containImage: true,
+      preserveScreenshot: true,
+      images: [
+        "/devbox/image-converter.png",
+        "/devbox/resistor-decoder.png",
+        "/devbox/pdf-splitter.png",
+        "/devbox/csv-to-json.png",
+      ],
       challengesFaced:
-        "Building tools for different subjects meant handling different inputs, calculations, and outputs while keeping the interface consistent. Each tool needed clear controls and useful feedback so users could move between tasks without having to learn a new layout every time.\n\nThe password generator required careful handling of randomness. I used the Web Crypto API to generate random values, avoided bias when selecting characters, and ensured every selected character group was included. I then shuffled the result so required characters would not appear in predictable positions.\n\nFor file utilities, I used pdf-lib to merge PDFs and the Canvas API to convert images directly in the browser. This involved managing file inputs, generating downloadable results, and handling errors while keeping the steps straightforward for users.",
+        "Building tools for different subjects meant handling varied inputs and outputs while keeping the interface consistent. Reusable components provide common controls and feedback, while a centralized tool registry supports discovery across the growing collection.\n\nFor file utilities, I used pdf-lib and the Canvas API to process PDFs and images locally in the browser. Managing file inputs, downloadable results, and error states kept these workflows straightforward. PDF libraries and the Monaco editor load on demand. The password generator uses the Web Crypto API, avoids biased character selection, includes each selected character group, and shuffles the result.\n\nAs the collection grew, automated checks helped cover both calculation logic and browser workflows. Node unit tests check core utilities, while Playwright exercises file uploads, downloads, saved favorites, and mobile layouts. GitHub Actions runs these checks alongside type checking and the production build.",
     },
     {
       title: "FlashQuest",
@@ -683,14 +690,14 @@ export default function Portfolio() {
                   <Card className="overflow-hidden h-full bg-white/60 backdrop-blur-sm border-white/60 hover:border-slate-300/70 transition-colors relative group">
                     <motion.div
                       className={`aspect-video relative overflow-hidden ${project.containImage ? "bg-[#020a18]" : "bg-transparent"}`}
-                      whileHover={{ scale: 1.05 }}
+                      whileHover={project.preserveScreenshot ? undefined : { scale: 1.05 }}
                     >
                       <Image
                         src={project.image || "/placeholder.svg"}
                         alt={project.title}
                         fill
                         sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                        className={project.containImage ? "object-contain scale-110" : "object-cover"}
+                        className={project.preserveScreenshot ? "object-contain" : project.containImage ? "object-contain scale-110" : "object-cover"}
                       />
                     <motion.div
                       className="absolute inset-0 bg-black/0 flex flex-col items-center justify-center"

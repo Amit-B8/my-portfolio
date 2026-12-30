@@ -23,6 +23,7 @@ interface ProjectDetailsPageProps {
     liveUrl: string
     image?: string
     containImage?: boolean
+    preserveScreenshot?: boolean
     images?: string[]
     videoDemo?: string
     challengesFaced?: string
@@ -132,7 +133,7 @@ export function ProjectDetailsPage({
                 <img
                   src={project.image}
                   alt={project.title}
-                  className={project.containImage ? "w-full h-64 sm:h-96 object-contain scale-110" : "w-full h-auto object-cover max-h-96"}
+                  className={project.preserveScreenshot ? "w-full h-auto max-h-[80vh] object-contain" : project.containImage ? "w-full h-64 sm:h-96 object-contain scale-110" : "w-full h-auto object-cover max-h-96"}
                 />
               </motion.div>
             )}
@@ -158,7 +159,7 @@ export function ProjectDetailsPage({
                     <img
                       src={images[currentImageIndex]}
                       alt={`${project.title} - Image ${currentImageIndex + 1}`}
-                      className="w-full h-auto object-cover max-h-96"
+                      className={project.preserveScreenshot ? "w-full h-auto max-h-[70vh] object-contain bg-[#020a18]" : "w-full h-auto object-cover max-h-96"}
                     />
                   </motion.div>
 
